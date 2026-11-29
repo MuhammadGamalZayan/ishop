@@ -203,6 +203,7 @@ class Catalog
         return [
             'id' => $product->getKey(),
             'name' => $product->name,
+            'slug' => $product->slug,
             'url' => route('shop.product', ['slug' => $product->slug]),
             'price' => $min,
             'compare_at' => $onSale ? $default->compare_at_price : null,

@@ -99,6 +99,8 @@ php artisan up
 
 Files deleted from the project are not removed by extracting over the old version; that is harmless.
 
+The mobile app API (`/api/v1`, see `docs/api/README.md`) ships with the store. The update above is all it needs: `migrate` creates its `personal_access_tokens` table. Check it with `curl https://shop.example.com/api/v1/menu`, which should answer JSON.
+
 ### Backups
 
 FastComet keeps daily backups (cPanel → *JetBackup*). Before each update also download a copy of `.env` and a database export (*phpMyAdmin* → *Export*). Keep `.env` safe: without its `APP_KEY`, encrypted data (sessions, two-factor secrets) can't be read.
@@ -210,6 +212,8 @@ php artisan up
 ```
 
 الملفات المحذوفة من المشروع لا تُحذف من الخادم عند فك الضغط فوق النسخة القديمة، ولا ضرر من ذلك.
+
+واجهة تطبيق الجوال (`/api/v1`، انظر `docs/api/README.md`) جزء من المتجر، ويكفيها التحديث أعلاه: ينشئ أمر `migrate` جدول `personal_access_tokens`. للتحقق شغّل `curl https://shop.example.com/api/v1/menu`، ويجب أن يرد بـ JSON.
 
 ### النسخ الاحتياطي
 

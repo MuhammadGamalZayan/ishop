@@ -42,6 +42,8 @@ class CloseAccount
                 'is_active' => false,
             ])->save();
 
+            // Signs the account out of the mobile app too.
+            $user->tokens()->delete();
             $user->syncRoles([]);
             $user->delete();
         });

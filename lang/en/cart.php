@@ -2,6 +2,7 @@
 
 return [
     'errors' => [
+        'guest_token' => 'Please restart the app and try again.',
         'unavailable' => 'This product is no longer available.',
         'out_of_stock' => 'Sorry, this item is out of stock.',
         'only_left' => 'Only :count left in stock.',

@@ -42,7 +42,9 @@ class CartDrawer
 
             return [
                 'id' => $line['item']->getKey(),
+                'variant_id' => $variant?->getKey(),
                 'name' => $product?->name ?? '—',
+                'slug' => $product && $product->isPublished() ? $product->slug : null,
                 'url' => $product && $product->isPublished() ? route('shop.product', ['slug' => $product->slug]) : null,
                 'options' => $variant?->attributeValues
                     ->sortBy(fn (ProductAttributeValue $v): int => $v->productAttribute->sort_order)
